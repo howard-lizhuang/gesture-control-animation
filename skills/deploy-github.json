@@ -1,0 +1,109 @@
+{
+  "name": "deploy-github",
+  "version": "1.0.0",
+  "description": "GitHub部署Agent Skill - 专门用于将手势控制动画界面项目部署到GitHub仓库",
+  "author": "OpenCode Agent",
+  "license": "MIT",
+  "keywords": ["github", "deploy", "git", "web", "animation", "gesture"],
+  "category": "deployment",
+  "tags": ["github", "deployment", "web", "automation"],
+  "capabilities": [
+    "创建GitHub仓库",
+    "初始化Git仓库",
+    "提交和推送代码",
+    "启用GitHub Pages",
+    "配置仓库设置"
+  ],
+  "requirements": {
+    "system": {
+      "git": ">=2.0",
+      "gh": ">=2.0"
+    },
+    "permissions": [
+      "repository:create",
+      "repository:write",
+      "pages:write"
+    ]
+  },
+  "usage": {
+    "syntax": "/deploy-github [仓库名称] [GitHub用户名] [可选:描述]",
+    "examples": [
+      "/deploy-github gesture-control-animation myusername",
+      "/deploy-github hand-gesture-controller myorg \"一个基于摄像头的手势控制动画界面\""
+    ],
+    "parameters": {
+      "仓库名称": {
+        "type": "string",
+        "required": true,
+        "description": "要创建的GitHub仓库名称"
+      },
+      "GitHub用户名": {
+        "type": "string", 
+        "required": false,
+        "description": "目标GitHub用户名或组织名"
+      },
+      "描述": {
+        "type": "string",
+        "required": false,
+        "description": "仓库描述"
+      }
+    }
+  },
+  "installation": {
+    "script": "deploy-github.sh",
+    "dependencies": [
+      "git",
+      "gh (GitHub CLI)"
+    ],
+    "setup_commands": [
+      "brew install gh",
+      "gh auth login"
+    ]
+  },
+  "workflow": [
+    "验证GitHub凭据",
+    "初始化Git仓库", 
+    "创建GitHub仓库",
+    "提交和推送",
+    "配置GitHub Pages"
+  ],
+  "error_handling": {
+    "github_cli_missing": {
+      "message": "GitHub CLI未找到",
+      "solution": "请先安装GitHub CLI (gh)"
+    },
+    "auth_failed": {
+      "message": "GitHub认证失败", 
+      "solution": "请运行 'gh auth login' 重新认证"
+    },
+    "repo_exists": {
+      "message": "仓库已存在",
+      "solution": "请使用不同的仓库名称"
+    }
+  },
+  "security": {
+    "token_security": "不要在代码中硬编码GitHub令牌",
+    "file_security": "检查.gitignore配置",
+    "permission_check": "确保有足够的权限创建仓库"
+  },
+  "output": {
+    "success": {
+      "message": "✅ GitHub部署成功完成！",
+      "includes": ["仓库信息", "GitHub Pages URL", "提交信息"]
+    },
+    "error": {
+      "message": "❌ GitHub部署失败",
+      "includes": ["错误详情", "建议解决方案"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["GitHub.com", "GitHub Enterprise Server"],
+    "browsers": ["Chrome", "Firefox", "Safari", "Edge"],
+    "os": ["macOS", "Windows", "Linux"]
+  },
+  "support": {
+    "documentation": "skills/deploy-github.md",
+    "issues": "https://github.com/anomalyco/opencode/issues",
+    "community": "https://github.com/anomalyco/opencode/discussions"
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手势控制动画界面</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎯 手势控制动画界面</h1>
+            <div class="status-indicator">
+                <span id="camera-status" class="status-dot offline"></span>
+                <span id="status-text">摄像头未连接</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" class="overlay"></canvas>
+                    <div id="loading" class="loading">
+                        <div class="spinner"></div>
+                        <p>正在启动摄像头...</p>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="start-btn" class="btn btn-primary">启动摄像头</button>
+                    <button id="stop-btn" class="btn btn-secondary" disabled>停止摄像头</button>
+                    <button id="calibrate-btn" class="btn btn-info" disabled>校准手势</button>
+                </div>
+            </div>
+
+            <div class="animation-section">
+                <div class="animation-canvas">
+                    <div id="animated-object" class="animated-object">
+                        <div class="object-core"></div>
+                        <div class="object-ring"></div>
+                        <div class="object-particles">
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                            <div class="particle"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gesture-info">
+                    <h3>👋 检测到的手势</h3>
+                    <div id="gesture-display" class="gesture-display">
+                        <span id="current-gesture">等待手势输入...</span>
+                    </div>
+                    
+                    <div class="gesture-guide">
+                        <h4>手势指南：</h4>
+                        <ul>
+                            <li>✌️ 胜利手势 - 加速旋转</li>
+                            <li>✋ 张开手掌 - 暂停动画</li>
+                            <li>👍 大拇指向上 - 放大动画</li>
+                            <li>👌 OK手势 - 缩小动画</li>
+                            <li>☝️ 食指指向 - 改变颜色</li>
+                            <li>✊ 握拳 - 重置动画</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">FPS:</span>
+                <span id="fps">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">检测延迟:</span>
+                <span id="latency">0ms</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">手势置信度:</span>
+                <span id="confidence">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

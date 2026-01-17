@@ -1,0 +1,7 @@
+.lingma_storage/
+.configs/code-server/extensions/alibaba-cloud.tongyi-lingma-*/dist/bin/
+*.zip
+*.bin
+.ipynb_checkpoints
+.configs
+skills
